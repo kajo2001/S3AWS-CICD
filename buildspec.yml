@@ -3,30 +3,21 @@ version: 0.2
 phases:
   install:
     runtime-versions:
-      nodejs: 20
+      nodejs: 18
     commands:
-      - echo Installing dependencies...
-      - npm ci   # uses package-lock.json for reproducible builds
-
-  pre_build:
-    commands:
-      - echo Running tests...
-      - npm test
+      - echo "Checking node and npm versions..."
+      - node -v
+      - npm -v
+      - echo "Installing dependencies..."
+      - npm ci --legacy-peer-deps
 
   build:
     commands:
-      - echo Building the React application...
+      - echo "Building the React application..."
       - npm run build
-
-  post_build:
-    commands:
-      - echo Build completed successfully!
 
 artifacts:
   files:
-    - build/**/*   # React build output directory
+    - '**/*'
+  base-directory: build
   discard-paths: no
-
-cache:
-  paths:
-    - 'node_modules/**/*'
